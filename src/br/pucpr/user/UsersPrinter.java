@@ -22,7 +22,7 @@ public class UsersPrinter {
       }
       sb.append(
           String.format(
-              "| %-5s | %-20s | %-22s | %-14s |%n",
+              "| %-3s | %-20s | %-22s | %-14s |%n",
               formatId(user.id()),
               formatName(user),
               validateAndFormatEmail(user.email()),

@@ -25,7 +25,13 @@ Quanto aos dados:
 Ao final da implementação reflita:
 
 1. Sua solução ficou com muito código duplicado?
+R: Acredito que sim, seria bom usar aquela técnica comentada pelo professor sobre código limpo, a técnica do 1,2,3. 
+   Estaria no ponto 2: 1 vez -> escreva; 2 vezes -> pode copiar; 3 vezes -> refatore.
+
 2. O que aconteceria se uma terceira classe tivesse que ser adicionada?
+R: Como comentei acima, acho que seria o caso de refatorar, penso que talvez caberia um Printer mais genérico.
+
+Achei estranho ter que adicionar o sunDistanceUa no record, fiquei me batendo pra ajustar a formatação da tabela por conta desse campo, tive uma exceção.
 
 ---
 

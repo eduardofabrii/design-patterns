@@ -6,27 +6,29 @@ import static br.pucpr.planet.PlanetType.ICE;
 import static br.pucpr.user.Theme.LIGHT;
 
 import br.pucpr.planet.Planet;
-import br.pucpr.planet.PlanetasPrinter;
+import br.pucpr.planet.PlanetasTableData;
+import br.pucpr.table.Table;
 import br.pucpr.user.Theme;
 import br.pucpr.user.User;
-import br.pucpr.user.UsersPrinter;
+import br.pucpr.user.UserTableData;
 import java.util.ArrayList;
 
 public class Main {
   public static void main(String[] args) {
     final var usuarios = new ArrayList<User>();
     usuarios.add(
-        new User(101L, "Carlos Eduardo de Souza", "carlos.souza@email.com", "12345678901"));
-    usuarios.add(new User(102L, "Ana Maria Silva", "ana.silva@email.com", "98765432100"));
+        new User(101, "Carlos Eduardo de Souza", "carlos.souza@email.com", "12345678901"));
+    usuarios.add(new User(102, "Ana Maria Silva", "ana.silva@email.com", "98765432100"));
     usuarios.add(
-        new User(103L, "João Pedro de Alcântara Bragança", "joao.pedro@email.com", "45678912345"));
-    usuarios.add(new User(104L, "Mariana Costa", "marianacosta.email.com", "11122233344"));
-    usuarios.add(new User(105L, "Lucas Mendes", "lucas@email.com", "12345"));
-    usuarios.add(new User(106L, "", "beatriz@email.com", "55566677788"));
+        new User(103, "João Pedro de Alcântara Bragança", "joao.pedro@email.com", "45678912345"));
+    usuarios.add(new User(104, "Mariana Costa", "marianacosta.email.com", "11122233344"));
+    usuarios.add(new User(105, "Lucas Mendes", "lucas@email.com", "12345"));
+    usuarios.add(new User(106, "", "beatriz@email.com", "55566677788"));
 
     System.out.println("IMPRIMINDO USUARIOS");
     System.out.println("-------------------");
-    new UsersPrinter().print(usuarios, true, true, LIGHT);
+    var usersTable = new Table(new UserTableData(usuarios, true));
+    usersTable.print(true, LIGHT);
 
     final var planetas = new ArrayList<Planet>();
     planetas.add(new Planet("Mercúrio", 4879, 57_910_000L, ROCK));
@@ -41,6 +43,7 @@ public class Main {
     System.out.println();
     System.out.println("IMPRIMINDO PLANETAS");
     System.out.println("-------------------");
-    new PlanetasPrinter().print(planetas, false, Theme.NORMAL);
+    var planetsTable = new Table(new PlanetasTableData(planetas));
+    planetsTable.print(false, Theme.NORMAL);
   }
 }

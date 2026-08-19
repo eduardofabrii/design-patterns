@@ -74,10 +74,7 @@ public class PlanetasPrinter {
 
   private static String formatSunDistanceUa(Planet planet) {
     var sunDistanceUa = planet.sunDistanceUa();
-    if (sunDistanceUa <= 0) {
-      return "MENOR QUE 1KM";
-    }
-    return String.format("%,d", sunDistanceUa);
+    return String.format("%,.2f", sunDistanceUa);
   }
 
   private static String formatType(Planet planet) {

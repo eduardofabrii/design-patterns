@@ -9,6 +9,7 @@ import br.pucpr.planet.Planet;
 import br.pucpr.planet.PlanetaColumns;
 import br.pucpr.table.Table;
 import br.pucpr.table.model.ColumnTableData;
+import br.pucpr.table.model.PagedTableData;
 import br.pucpr.table.reflection.Util;
 import br.pucpr.user.*;
 import java.lang.reflect.InvocationTargetException;
@@ -57,5 +58,17 @@ public class Main {
     var colunas = Util.inspect(Planet.class);
     colunas.add(PlanetaColumns.SUN_DISTANCE_AU);
     new Table(new ColumnTableData<>(planetas, colunas)).print();
+
+    System.out.println();
+    System.out.println("PLANETAS PAGINADOS (4 por página)");
+    System.out.println("---------------------------------");
+    final var paginado =
+        new PagedTableData(new ColumnTableData<>(planetas, PlanetaColumns.values()), 4);
+    final var tabelaPaginada = new Table(paginado);
+    for (int pagina = 1; pagina <= paginado.pageCount(); pagina++) {
+      paginado.goToPage(pagina);
+      System.out.printf("Página %d de %d%n", paginado.pageNumber(), paginado.pageCount());
+      tabelaPaginada.print();
+    }
   }
 }

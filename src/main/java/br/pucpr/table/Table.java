@@ -1,19 +1,25 @@
 package br.pucpr.table;
 
+import br.pucpr.table.event.TableDataEvent;
+import br.pucpr.table.event.TableDataListener;
 import br.pucpr.table.model.TableData;
 import br.pucpr.table.reflection.Column;
 import java.util.ArrayList;
 
-public final class Table {
+public final class Table implements TableDataListener {
   private TableData data;
   private Theme theme;
   private boolean alignRight;
+  private boolean autoRedraw;
+
+  private String render;
 
   public Table(TableData data, Theme theme, boolean alignRight) {
     if (data == null) {
       throw new IllegalArgumentException("Data cannot be null");
     }
     this.data = data;
+    this.data.addListener(this);
     setTheme(theme);
     this.alignRight = alignRight;
   }
@@ -31,7 +37,13 @@ public final class Table {
   }
 
   public void setData(TableData data) {
+    if (data == null) {
+      throw new IllegalArgumentException("Data cannot be null");
+    }
+    this.data.removeListener(this);
     this.data = data;
+    this.data.addListener(this);
+    invalidate();
   }
 
   public Theme getTheme() {
@@ -43,6 +55,7 @@ public final class Table {
       throw new IllegalArgumentException("Theme cannot be null");
     }
     this.theme = theme;
+    invalidate();
   }
 
   @Column(header = "Alinhamento")
@@ -52,6 +65,31 @@ public final class Table {
 
   public void setAlignRight(boolean alignRight) {
     this.alignRight = alignRight;
+    invalidate();
+  }
+
+  public boolean isAutoRedraw() {
+    return autoRedraw;
+  }
+
+  public void setAutoRedraw(boolean autoRedraw) {
+    this.autoRedraw = autoRedraw;
+  }
+
+  public void dispose() {
+    data.removeListener(this);
+  }
+
+  @Override
+  public void dataChanged(TableDataEvent event) {
+    invalidate();
+    if (autoRedraw) {
+      print();
+    }
+  }
+
+  private void invalidate() {
+    this.render = null;
   }
 
   public void print() {
@@ -86,8 +124,7 @@ public final class Table {
     return colSize < 3 ? ".".repeat(colSize) : data.substring(0, colSize - 3) + "...";
   }
 
-  @Override
-  public String toString() {
+  private String draw() {
     final var lines = new ArrayList<String>(this.getData().rowCount() + 3);
 
     // Borda superior e cabeçalho
@@ -109,5 +146,13 @@ public final class Table {
     lines.add(borderLine);
     final var s = isAlignRight() ? "                    " : "";
     return lines.stream().reduce("", (a, b) -> a + s + b + "\n");
+  }
+
+  @Override
+  public String toString() {
+    if (render == null) {
+      render = draw();
+    }
+    return render;
   }
 }

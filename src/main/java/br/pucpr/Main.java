@@ -7,6 +7,7 @@ import static br.pucpr.table.Theme.LIGHT;
 
 import br.pucpr.planet.Planet;
 import br.pucpr.planet.PlanetaColumns;
+import br.pucpr.table.StatusBar;
 import br.pucpr.table.Table;
 import br.pucpr.table.TableBuilder;
 import br.pucpr.table.model.ColumnTableData;
@@ -66,5 +67,43 @@ public class Main {
                         "Distance (au)",
                         p -> "%,11.2f".formatted(Planet.kmToAu(p.sunDistanceKm()))))
         .print();
+
+    System.out.println();
+    System.out.println("OBSERVER: A TABELA E A BARRA DE STATUS SE REDESENHAM SOZINHAS");
+    System.out.println("------------------------------------------------------------");
+
+    final var dados =
+        new ColumnTableData<>(
+            planetas.subList(0, 3),
+            PlanetaColumns.NAME,
+            PlanetaColumns.DIAMETER,
+            PlanetaColumns.TYPE);
+
+    final var tabela = new TableBuilder().dark().autoRedraw().withData(dados);
+    final var status = new StatusBar("Planetas", dados).autoRedraw();
+    dados.addListener(
+        e ->
+            System.out.printf(
+                "  >> evento: %s%s%n",
+                e.type(), e.hasRow() ? " (linha %d)".formatted(e.row() + 1) : ""));
+
+    tabela.print();
+    status.print();
+
+    System.out.println();
+    System.out.println("Incluindo Júpiter...");
+    dados.add(planetas.get(4));
+
+    System.out.println();
+    System.out.println("Corrigindo o diâmetro de Vênus...");
+    dados.set(1, new Planet("Vênus", 12103.6, 108_200_000L, ROCK));
+
+    System.out.println();
+    System.out.println("Removendo Mercúrio...");
+    dados.remove(0);
+
+    System.out.println();
+    System.out.println("Acrescentando a coluna de distância do sol...");
+    dados.addColumn(PlanetaColumns.SUN_DISTANCE_AU);
   }
 }
